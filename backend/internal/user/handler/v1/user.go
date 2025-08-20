@@ -345,7 +345,15 @@ func (h *UserHandler) DeleteAdmin(c *web.Context) error {
 //	@Success		200		{object}	web.Resp{data=domain.AdminUser}
 //	@Router			/api/v1/admin/login [post]
 func (h *UserHandler) AdminLogin(c *web.Context, req domain.LoginReq) error {
+	h.logger.Info("AdminLogin called",
+		"RemoteAddr", c.Request().RemoteAddr,
+		"Host", c.Request().Host,
+		"X-Real-IP", c.Request().Header.Get("X-Real-IP"),
+		"X-Forwarded-For", c.Request().Header.Get("X-Forwarded-For"))
+
 	req.IP = c.RealIP()
+	h.logger.Info("RealIP extracted", "RealIP", req.IP)
+
 	resp, err := h.usecase.AdminLogin(c.Request().Context(), &req)
 	if err != nil {
 		return err

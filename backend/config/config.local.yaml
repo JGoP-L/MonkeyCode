@@ -9,7 +9,7 @@ logger:
   level: debug
 
 server:
-  addr: :8080
+  addr: "[::]:8080"  # 同时监听IPv4和IPv6
   port: ""
 
 admin:
